@@ -1,0 +1,12 @@
+/bin/
+*.test
+/dist/
+.deploy-backups/
+# 编译产物（防误提交二进制）
+/agent
+/agent.exe
+/cc-fleet-agent
+/cc-fleet-agent.exe
+/cc-fleet-hub
+/ccf-sign
+*.exe

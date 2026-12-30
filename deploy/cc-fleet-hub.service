@@ -1,0 +1,28 @@
+# /etc/systemd/system/cc-fleet-hub.service
+[Unit]
+Description=cc-fleet hub (multi-machine session management)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+ExecStart=/opt/cc-fleet/bin/cc-fleet-hub serve --listen 127.0.0.1:8787 --data /var/lib/cc-fleet-hub --dist /opt/cc-fleet/dist --trusted-proxy 127.0.0.1/32
+Restart=always
+RestartSec=3
+# hardening: the hub only needs its data dir and loopback networking
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/var/lib/cc-fleet-hub
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
